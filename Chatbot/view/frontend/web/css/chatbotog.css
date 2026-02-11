@@ -1,0 +1,119 @@
+
+.chat-trigger {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #4A90E2;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 60px;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 9999; 
+    transition: transform 0.3s;
+}
+
+.chat-trigger:hover {
+    transform: scale(1.1);
+}
+
+.chat-window-popup {
+    position: fixed;
+    bottom: 200px; 
+    right: 100px;
+    width: 300px;
+    height: 350px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.chat-header {
+    background: #4A90E2;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header-title h3 { margin: 0; font-size: 16px; color: white; display: inline-block; }
+.status-dot { height: 8px; width: 8px; background: #00FF00; border-radius: 50%; display: inline-block; margin-left: 5px; }
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    background: #f9f9f9;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message { 
+    padding: 10px; 
+    border-radius: 10px; 
+    max-width: 80%; 
+    font-size: 14px; 
+    word-wrap: break-word;
+    margin-bottom: 5px;
+}
+
+.message.bot { 
+    background: #E0E0E0; 
+    color: black;
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+}
+
+.message.user { 
+    background: #4A90E2; 
+    color: white; 
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+    text-align: right;
+}
+
+.chat-footer {
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: white;
+    display: flex;
+    gap: 5px;
+}
+.chat-footer input { 
+    flex: 1; 
+    padding: 10px; 
+    border-radius: 20px; 
+    border: 1px solid #ccc; 
+    outline: none;
+}
+.chat-footer button { 
+    background: #4A90E2; 
+    color: white; 
+    border: none; 
+    padding: 10px 15px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    font-size: 16px;
+}
+.chat-footer button:hover {
+    background-color: #357ABD;
+}

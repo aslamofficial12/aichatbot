@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Hikmadh AI Chatbot</title>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <link rel="stylesheet" type="text/css" href="<?= $block->escapeUrl($block->getViewFileUrl('Hikmadh_Chatbot:css/aichatbot.css')) ?>" />
+
+   
+</head>
+<body>
+
+    <button class="chat-trigger" id="chatBtn">💬</button>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span>Hikmadh AI Assistant</span>
+            <button class="close-btn" id="closeBtn">×</button>
+        </div>
+
+
+
+        <div class="chat-body">
+            <div class="message bot-message">
+                <div class="bubble">
+                    Hi! I can help you find products. What are you looking for?
+                </div>
+            </div>
+
+            <div class="message user-message">
+                <div class="bubble">
+                    Show me some Nike shoes.
+                </div>
+            </div>
+
+            <div class="message bot-message">
+                <div class="bubble">
+                    I found this for you:
+                    
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/200x120?text=Nike+Shoe" alt="Product Image">
+                        <div class="product-title">Nike Air Zoom Pegasus</div>
+                        <div class="product-price">$120.00</div>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" placeholder="Type a message...">
+            <button>➤</button>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            
+      
+            $("#chatBtn").click(function(){
+                
+                $("#chatWindow").fadeToggle("fast");
+            });
+
+            
+            $("#closeBtn").click(function(){
+                $("#chatWindow").fadeOut("fast");   
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<div id="chatbot-trigger-btn" class="chat-trigger">
+    <span>🤖</span> 
+</div>
+
+<div id="chatbot-window" class="chat-window-popup" style="display: none;">
+    <div class="chat-header">
+        <div class="header-title">
+            <h3>🤖 Hikmadh  AI Assistant</h3>
+            <span class="online"style="margin:10px;margin-left:28px;"> Online</span>
+        </div>
+        <button id="chatbot-close-btn" class="close-btn">&times;</button>
+    </div>
+
+    <div class="chat-body">
+        <div class="message bot">
+            <p>Hi! I'm your Hikmadh AI Assistant.Do yo Need help?</p>
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="chat-input" placeholder="Ask me..." />
+        <button id="chat-send">➤</button>
+    </div>
+</div>
+
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Hikmadh_Chatbot/js/chatbot": {}
+        }
+    }
+</script>

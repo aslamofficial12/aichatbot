@@ -1,0 +1,202 @@
+<div id="chatbot-trigger-btn" class="chat-trigger">
+    <span>🤖</span> 
+</div>
+
+<div id="chatbot-window" class="chat-window-popup" style="display: none;">
+    <div class="chat-header">
+        <div class="header-title">
+            <h3>Hikmadh AI Assistant</h3>
+            <span class="status-dot"></span> Online
+        </div>
+        <button id="chatbot-close-btn" class="close-btn">&times;</button>
+    </div>
+
+    <div class="chat-body">
+        <div class="message bot">
+            <p>Hi! I'm your AI Assistant.do you need help?</p>
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="chat-input" placeholder="Ask me..." />
+        <button id="chat-send">➤</button>
+    </div>
+</div>
+
+<style>
+    /* Trigger Button */
+    .chat-trigger {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background-color: #4A90E2;
+        color: white;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 60px;
+        font-size: 30px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        cursor: pointer;
+        z-index: 9999; 
+        transition: transform 0.3s;
+    }
+    .chat-trigger:hover {
+        transform: scale(1.1);
+    }
+
+    /* Chat Window */
+    .chat-window-popup {
+        position: fixed;
+        bottom: 100px; 
+        right: 30px;
+        width: 300px;
+        height: 350px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #eee;
+    }
+
+    /* Header */
+    .chat-header {
+        background: #4A90E2;
+        color: white;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .header-title h3 { margin: 0; font-size: 16px; color: white; display: inline-block; }
+    .status-dot { height: 8px; width: 8px; background: #00FF00; border-radius: 50%; display: inline-block; margin-left: 5px; }
+    
+    .close-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    /* Body Area */
+    .chat-body {
+        flex: 1;
+        padding: 15px;
+        background: #f9f9f9;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column; /* Important for alignment */
+        gap: 10px;
+    }
+
+    /* General Message Style */
+    .message { 
+        padding: 10px; 
+        border-radius: 10px; 
+        max-width: 80%; 
+        font-size: 14px; 
+        word-wrap: break-word;
+        margin-bottom: 5px;
+    }
+    
+    /* Bot Message (Left - Gray) */
+    .message.bot { 
+        background: #E0E0E0; 
+        color: black;
+        align-self: flex-start; /* Aligns to left */
+        border-bottom-left-radius: 0;
+    }
+
+    /* User Message (Right - Blue) */
+    .message.user { 
+        background: #4A90E2; 
+        color: white; 
+        align-self: flex-end; /* Aligns to right */
+        border-bottom-right-radius: 0;
+        text-align: right;
+    }
+    
+    /* Footer Area */
+    .chat-footer {
+        padding: 10px;
+        border-top: 1px solid #ddd;
+        background: white;
+        display: flex;
+        gap: 5px;
+    }
+    .chat-footer input { 
+        flex: 1; 
+        padding: 10px; 
+        border-radius: 20px; 
+        border: 1px solid #ccc; 
+        outline: none;
+    }
+    .chat-footer button { 
+        background: #4A90E2; 
+        color: white; 
+        border: none; 
+        padding: 10px 15px; 
+        border-radius: 50%; 
+        cursor: pointer; 
+        font-size: 16px;
+    }
+    .chat-footer button:hover {
+        background-color: #357ABD;
+    }
+</style>
+
+<script>
+    require(['jquery'], function($) {
+        $(document).ready(function() {
+            
+            // 1. Toggle Chat Window
+            $('#chatbot-trigger-btn').click(function() {
+                $('#chatbot-window').fadeToggle('fast'); 
+            });
+
+            $('#chatbot-close-btn').click(function() {
+                $('#chatbot-window').fadeOut('fast');
+            });
+
+            // 2. Function to Add User Message
+            function sendMessage() {
+                var inputField = $('#chat-input');
+                var messageText = inputField.val().trim();
+
+                if (messageText !== "") {
+                    // Create HTML for user message
+                    var userHtml = '<div class="message user"><p>' + messageText + '</p></div>';
+                    
+                    // Append to body
+                    $('.chat-body').append(userHtml);
+                    
+                    // Clear Input
+                    inputField.val('');
+
+                    // Scroll to bottom
+                    var chatBody = $('.chat-body');
+                    chatBody.scrollTop(chatBody[0].scrollHeight);
+                }
+            }
+
+            // 3. Send on Button Click
+            $('#chat-send').click(function() {
+                sendMessage();
+            });
+
+            // 4. Send on Enter Key Press
+            $('#chat-input').keypress(function(e) {
+                if(e.which == 13) { // 13 is Enter key
+                    sendMessage();
+                }
+            });
+
+        });
+    });
+</script>
